@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KAR BAZAR</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f5f8;
+      color: #172033;
+    }
+    header {
+      background: #123c69;
+      color: white;
+      padding: 25px 15px;
+      text-align: center;
+    }
+    header h1 { margin: 0; font-size: 30px; }
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 15px;
+      background: white;
+    }
+    nav a {
+      color: #123c69;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    main {
+      max-width: 850px;
+      margin: 25px auto;
+      padding: 15px;
+    }
+    .card {
+      background: white;
+      padding: 22px;
+      margin-bottom: 15px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px #00000010;
+    }
+    button {
+      background: #123c69;
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 20px;
+      cursor: pointer;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>KAR BAZAR</h1>
+    <p>پلاتفۆرمی بازرگانی و خزمەتگوزاری</p>
+  </header>
+
+  <nav>
+    <a href="#home">سەرەکی</a>
+    <a href="#products">بەرهەمەکان</a>
+    <a href="#services">خزمەتگوزاری</a>
+    <a href="#seller">فرۆشیار</a>
+    <a href="#account">هەژمار</a>
+  </nav>
+
+  <main>
+    <section class="card" id="home">
+      <h2>بەخێربێیت بۆ KAR BAZAR</h2>
+      <p>شوێنێک بۆ کڕین، فرۆشتن و پێشکەشکردنی خزمەتگوزاری.</p>
+    </section>
+
+    <section class="card" id="products">
+      <h2>بەرهەمەکان</h2>
+      <p>بەشی بەرهەمەکان</p>
+    </section>
+
+    <section class="card" id="services">
+      <h2>خزمەتگوزارییەکان</h2>
+      <p>بەشی خزمەتگوزارییەکان</p>
+    </section>
+
+    <section class="card" id="seller">
+      <h2>تۆمارکردنی فرۆشیار</h2>
+      <p>فرۆشیاران دەتوانن داواکاری تۆمارکردن بنێرن.</p>
+      <p>بەرهەمەکان پێش بڵاوکردنەوە پێویستیان بە پەسەندکردنی بەڕێوەبەرە.</p>
+    </section>
+
+    <section class="card" id="account">
+      <h2>هەژماری بەکارهێنەر</h2>
+      <p>بەشی چوونەژوورەوە و هەژمار.</p>
+    </section>
+  </main>
+
+  <footer>
+    KAR BAZAR © 2027
+  </footer>
+</body>
+</html>
