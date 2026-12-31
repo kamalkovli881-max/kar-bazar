@@ -1,108 +1,157 @@
+
 <!DOCTYPE html>
 <html lang="ku" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KAR BAZAR</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f3f5f8;
-      color: #172033;
-    }
-    header {
-      background: #123c69;
-      color: white;
-      padding: 25px 15px;
-      text-align: center;
-    }
-    header h1 { margin: 0; font-size: 30px; }
-    nav {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 15px;
-      background: white;
-    }
-    nav a {
-      color: #123c69;
-      text-decoration: none;
-      font-weight: bold;
-    }
-    main {
-      max-width: 850px;
-      margin: 25px auto;
-      padding: 15px;
-    }
-    .card {
-      background: white;
-      padding: 22px;
-      margin-bottom: 15px;
-      border-radius: 12px;
-      box-shadow: 0 2px 8px #00000010;
-    }
-    button {
-      background: #123c69;
-      color: white;
-      border: 0;
-      border-radius: 8px;
-      padding: 12px 20px;
-      cursor: pointer;
-    }
-    footer {
-      text-align: center;
-      padding: 20px;
-      color: #666;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAR BAZAR Admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f5fa;color:#17233d}
+header{background:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 8px #0001}
+.logo{font-size:24px;font-weight:bold;color:#0875ed}
+select{padding:10px;border:1px solid #ddd;border-radius:8px;background:white}
+.layout{display:flex;min-height:calc(100vh - 65px)}
+aside{width:230px;background:#101d36;color:white;padding:22px 12px}
+aside h2{text-align:center;margin:5px 0 28px}
+nav button{display:block;width:100%;padding:14px;margin:5px 0;text-align:start;border:0;border-radius:8px;background:transparent;color:white;font-size:15px;cursor:pointer}
+nav button.active,nav button:hover{background:#0875ed}
+main{flex:1;padding:25px;min-width:0}
+h1{margin-top:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}
+.card,.panel{background:white;border-radius:13px;padding:20px;box-shadow:0 2px 10px #00000009;margin-bottom:17px}
+.card p{color:#667085;margin-bottom:5px}
+.number{font-size:27px;font-weight:bold;color:#0875ed}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px;margin-top:18px}
+table{width:100%;border-collapse:collapse;background:white}
+th,td{padding:13px 8px;border-bottom:1px solid #eee;text-align:start}
+th{background:#f5f7fb}
+.status{color:#087b48;font-weight:bold}
+.section{display:none}
+.section.show{display:block}
+.action{background:#0875ed;color:white;border:0;padding:10px 15px;border-radius:7px}
+footer{text-align:center;color:#888;padding:20px}
+@media(max-width:650px){
+.layout{display:block}
+aside{width:100%;padding:10px}
+aside h2{margin:5px}
+nav{display:flex;overflow-x:auto}
+nav button{min-width:max-content;width:auto;padding:12px}
+main{padding:13px}
+}
+</style>
 </head>
 <body>
-  <header>
-    <h1>KAR BAZAR</h1>
-    <p>پلاتفۆرمی بازرگانی و خزمەتگوزاری</p>
-  </header>
-
-  <nav>
-    <a href="#home">سەرەکی</a>
-    <a href="#products">بەرهەمەکان</a>
-    <a href="#services">خزمەتگوزاری</a>
-    <a href="#seller">فرۆشیار</a>
-    <a href="#account">هەژمار</a>
-  </nav>
-
-  <main>
-    <section class="card" id="home">
-      <h2>بەخێربێیت بۆ KAR BAZAR</h2>
-      <p>شوێنێک بۆ کڕین، فرۆشتن و پێشکەشکردنی خزمەتگوزاری.</p>
-    </section>
-
-    <section class="card" id="products">
-      <h2>بەرهەمەکان</h2>
-      <p>بەشی بەرهەمەکان</p>
-    </section>
-
-    <section class="card" id="services">
-      <h2>خزمەتگوزارییەکان</h2>
-      <p>بەشی خزمەتگوزارییەکان</p>
-    </section>
-
-    <section class="card" id="seller">
-      <h2>تۆمارکردنی فرۆشیار</h2>
-      <p>فرۆشیاران دەتوانن داواکاری تۆمارکردن بنێرن.</p>
-      <p>بەرهەمەکان پێش بڵاوکردنەوە پێویستیان بە پەسەندکردنی بەڕێوەبەرە.</p>
-    </section>
-
-    <section class="card" id="account">
-      <h2>هەژماری بەکارهێنەر</h2>
-      <p>بەشی چوونەژوورەوە و هەژمار.</p>
-    </section>
-  </main>
-
-  <footer>
-    KAR BAZAR © 2027
-  </footer>
+<header>
+<div class="logo">🛍 KAR BAZAR</div>
+<select id="language" onchange="changeLanguage(this.value)">
+<option value="badini">کوردی بادینی</option>
+<option value="sorani">کوردی سۆرانی</option>
+<option value="ar">العربية</option>
+<option value="en">English</option>
+</select>
+</header>
+<div class="layout">
+<aside>
+<h2>KAR BAZAR</h2>
+<nav id="menu">
+<button class="active" onclick="showPage('home',this)" data-t="home">داشبۆرد</button>
+<button onclick="showPage('products',this)" data-t="products">بەرهەمەکان</button>
+<button onclick="showPage('sellers',this)" data-t="sellers">فرۆشیاران</button>
+<button onclick="showPage('customers',this)" data-t="customers">کڕیاران</button>
+<button onclick="showPage('orders',this)" data-t="orders">داواکارییەکان</button>
+<button onclick="showPage('services',this)" data-t="services">خزمەتگوزاری</button>
+<button onclick="showPage('team',this)" data-t="team">هاوکاران</button>
+<button onclick="showPage('settings',this)" data-t="settings">ڕێکخستنەکان</button>
+</nav>
+</aside>
+<main>
+<section id="home" class="section show">
+<h1 data-t="dashboard">داشبۆردی ئەدمین</h1>
+<div class="cards">
+<div class="card"><p data-t="customers">کڕیاران</p><div class="number">1,248</div></div>
+<div class="card"><p data-t="orders">داواکارییەکان</p><div class="number">3,567</div></div>
+<div class="card"><p data-t="products">بەرهەمەکان</p><div class="number">5,230</div></div>
+<div class="card"><p data-t="sales">فرۆشتن</p><div class="number">$24,750</div></div>
+</div>
+<div class="panels">
+<div class="panel">
+<h3 data-t="owner">خاوەنی پلاتفۆرم</h3>
+<p data-t="ownerdesc">تۆ خاوەنی سەرەکی و بەڕێوەبەری تەواویت.</p>
+</div>
+<div class="panel">
+<h3 data-t="commission">کۆمسیۆنی پلاتفۆرم</h3>
+<div class="number">5%</div>
+<p data-t="commissiondesc">ڕێژەی یەکسان بۆ هەموو بەشەکان</p>
+</div>
+</div>
+</section>
+<section id="products" class="section">
+<h1 data-t="products">بەرهەمەکان</h1>
+<div class="panel"><h3 data-t="approval">بەرهەمە چاوەڕوانەکان بۆ پەسەندکردن</h3><p data-t="approvaldesc">بەرهەمەکانی فرۆشیاران پێش بڵاوکردنەوە پێویستیان بە پەسەندکردنی تۆ هەیە.</p></div>
+</section>
+<section id="sellers" class="section">
+<h1 data-t="sellers">فرۆشیاران</h1>
+<div class="panel" data-t="sellerdesc">بەڕێوەبردن و پەسەندکردنی تۆماری فرۆشیاران</div>
+</section>
+<section id="customers" class="section">
+<h1 data-t="customers">کڕیاران</h1>
+<div class="panel" data-t="customerdesc">بەڕێوەبردنی هەژمارەکانی کڕیاران</div>
+</section>
+<section id="orders" class="section">
+<h1 data-t="orders">داواکارییەکان</h1>
+<div class="panel" data-t="orderdesc">چاودێری داواکارییەکانی کڕیاران</div>
+</section>
+<section id="services" class="section">
+<h1 data-t="services">خزمەتگوزاری</h1>
+<div class="panel" data-t="servicedesc">بەڕێوەبردنی پێشکەشکارانی خزمەتگوزاری</div>
+</section>
+<section id="team" class="section">
+<h1 data-t="team">هاوکاران</h1>
+<div class="panel"><h3 data-t="teamdesc">تا ٣ هاوکار</h3><p data-t="teaminfo">تەنها تۆ دەتوانیت دەسەڵاتی هەر هاوکارێک دیاری بکەیت.</p></div>
+</section>
+<section id="settings" class="section">
+<h1 data-t="settings">ڕێکخستنەکان</h1>
+<div class="panel"><h3 data-t="commission">کۆمسیۆن</h3><div class="number">5%</div><p data-t="settingsdesc">گۆڕینی ڕێکخستنەکانی پلاتفۆرم لەلایەن خاوەنەوە.</p></div>
+</section>
+<footer>KAR BAZAR © 2027</footer>
+</main>
+</div>
+<script>
+const translations={
+badini:{
+home:"داشبۆرد",dashboard:"داشبۆردا ئەدمین",products:"بەرهەم",sellers:"فرۆشیار",customers:"کڕیار",orders:"داخوازی",services:"خزمەتگوزاری",team:"هاوکار",settings:"ڕێکخستن",
+sales:"فرۆتن",owner:"خودانێ پلاتفۆرمێ",ownerdesc:"تو خودانێ سەرەکی و بەڕێڤەبەرێ تەمامیت.",commission:"کۆمیسیۆنا پلاتفۆرمێ",commissiondesc:"ڕێژەیێ یەکسان بو هەمی بەشان",approval:"بەرهەمێن چاوەڕێ بو پەسەندکرنێ",approvaldesc:"بەرهەمێن فرۆشیاران پێدڤی ب پەسەندکرنا تە هەیە.",sellerdesc:"بەڕێڤەبرن و پەسەندکرنا فرۆشیاران",customerdesc:"بەڕێڤەبرنا هەژمارێن کڕیاران",orderdesc:"چاڤدێریا داخوازێن کڕیاران",servicedesc:"بەڕێڤەبرنا خزمەتگوزاریان",teamdesc:"تا ٣ هاوکار",teaminfo:"تنێ تو دشێی دەسەلاتا هەر هاوکارەکی دیاری بکەی.",settingsdesc:"گوهۆڕینا ڕێکخستنان بتنێ ژ لایێ خودان."
+},
+sorani:{
+home:"داشبۆرد",dashboard:"داشبۆردی ئەدمین",products:"بەرهەمەکان",sellers:"فرۆشیاران",customers:"کڕیاران",orders:"داواکارییەکان",services:"خزمەتگوزاری",team:"هاوکاران",settings:"ڕێکخستنەکان",
+sales:"فرۆشتن",owner:"خاوەنی پلاتفۆرم",ownerdesc:"تۆ خاوەنی سەرەکی و بەڕێوەبەری تەواویت.",commission:"کۆمسیۆنی پلاتفۆرم",commissiondesc:"ڕێژەی یەکسان بۆ هەموو بەشەکان",approval:"بەرهەمە چاوەڕوانەکان بۆ پەسەندکردن",approvaldesc:"بەرهەمەکانی فرۆشیاران پێویستیان بە پەسەندکردنی تۆ هەیە.",sellerdesc:"بەڕێوەبردن و پەسەندکردنی فرۆشیاران",customerdesc:"بەڕێوەبردنی هەژمارەکانی کڕیاران",orderdesc:"چاودێری داواکارییەکانی کڕیاران",servicedesc:"بەڕێوەبردنی پێشکەشکارانی خزمەتگوزاری",teamdesc:"تا ٣ هاوکار",teaminfo:"تەنها تۆ دەتوانیت دەسەڵاتی هەر هاوکارێک دیاری بکەیت.",settingsdesc:"گۆڕینی ڕێکخستنەکان تەنها لەلایەن خاوەنەوە."
+},
+ar:{
+home:"لوحة التحكم",dashboard:"لوحة تحكم المدير",products:"المنتجات",sellers:"البائعون",customers:"العملاء",orders:"الطلبات",services:"الخدمات",team:"المتعاونون",settings:"الإعدادات",
+sales:"المبيعات",owner:"مالك المنصة",ownerdesc:"أنت المالك والمدير الرئيسي للمنصة.",commission:"عمولة المنصة",commissiondesc:"نسبة موحدة لجميع الأقسام",approval:"المنتجات بانتظار الموافقة",approvaldesc:"تحتاج منتجات البائعين إلى موافقتك قبل النشر.",sellerdesc:"إدارة وتأكيد تسجيل البائعين",customerdesc:"إدارة حسابات العملاء",orderdesc:"متابعة طلبات العملاء",servicedesc:"إدارة مقدمي الخدمات",teamdesc:"حتى 3 متعاونين",teaminfo:"أنت وحدك تحدد صلاحيات كل متعاون.",settingsdesc:"تغيير إعدادات المنصة من قبل المالك فقط."
+},
+en:{
+home:"Dashboard",dashboard:"Admin Dashboard",products:"Products",sellers:"Sellers",customers:"Customers",orders:"Orders",services:"Services",team:"Team",settings:"Settings",
+sales:"Sales",owner:"Platform Owner",ownerdesc:"You are the primary owner and administrator.",commission:"Platform Commission",commissiondesc:"One uniform rate across all sections",approval:"Products awaiting approval",approvaldesc:"Seller products require your approval before publishing.",sellerdesc:"Manage and approve seller registrations",customerdesc:"Manage customer accounts",orderdesc:"Monitor customer orders",servicedesc:"Manage service providers",teamdesc:"Up to 3 collaborators",teaminfo:"Only you can assign each collaborator's permissions.",settingsdesc:"Platform settings controlled by the owner only."
+}
+};
+function changeLanguage(lang){
+const t=translations[lang];
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="en"?"ltr":"rtl";
+document.querySelectorAll("[data-t]").forEach(el=>{
+const key=el.getAttribute("data-t");
+if(t[key])el.textContent=t[key];
+});
+}
+function showPage(id,btn){
+document.querySelectorAll(".section").forEach(s=>s.classList.remove("show"));
+document.getElementById(id).classList.add("show");
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+}
+changeLanguage("badini");
+</script>
 </body>
 </html>
