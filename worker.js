@@ -1,3 +1,4 @@
+// Redeploy after adding Cloudflare secrets
 const PASSWORD_ITERATIONS = 100000;
 const SESSION_SECONDS = 60 * 60 * 24 * 7;
 
