@@ -1,5 +1,4 @@
-
-const PASSWORD_ITERATIONS = 210000;
+const PASSWORD_ITERATIONS = 100000;
 const SESSION_SECONDS = 60 * 60 * 24 * 7;
 
 function json(data, status = 200, headers = {}) {
