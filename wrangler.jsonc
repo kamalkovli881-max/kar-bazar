@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "broad-art-727f",
+  "main": "worker.js",
+  "compatibility_date": "2027-01-01",
+
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS"
+  },
+
+  "d1_databases": [
+    {
+      "binding": "MY_DB",
+      "database_name": "kar-bazar-db",
+      "database_id": "fb8a137c-6a82-4642-8b4d-510fd165c45b"
+    }
+  ]
+}
