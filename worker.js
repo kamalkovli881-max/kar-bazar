@@ -3,11 +3,21 @@ export default {
     const url = new URL(request.url);
 
     if (url.pathname === "/api/status") {
-      return Response.json({
-        success: true,
-        platform: "KAR BAZAR",
-        database: "ready"
-      });
+      try {
+        await env.MY_DB.prepare("SELECT 1").first();
+
+        return Response.json({
+          success: true,
+          platform: "KAR BAZAR",
+          database: "connected"
+        });
+      } catch {
+        return Response.json({
+          success: false,
+          platform: "KAR BAZAR",
+          database: "error"
+        }, { status: 500 });
+      }
     }
 
     return env.ASSETS.fetch(request);
