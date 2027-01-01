@@ -32,6 +32,7 @@ export default {
     if (url.pathname === "/api/status") {
       try {
         await env.MY_DB.prepare("SELECT 1").first();
+
         return Response.json({
           success: true,
           platform: "KAR BAZAR",
@@ -47,20 +48,29 @@ export default {
 
     if (url.pathname === "/api/register") {
       if (request.method !== "POST") {
-        return Response.json({ error: "Method not allowed" }, { status: 405 });
+        return Response.json(
+          { error: "Method not allowed" },
+          { status: 405 }
+        );
       }
 
       try {
         const data = await request.json();
+
         const name = String(data.full_name || "").trim();
         const email = String(data.email || "").trim().toLowerCase();
         const mobile = String(data.mobile || "").trim();
         const password = String(data.password || "");
 
-        if (!name || (!email && !mobile) || password.length < 8) {
-          return Response.json({
-            error: "Invalid registration data"
-          }, { status: 400 });
+        if (
+          !name ||
+          (!email && !mobile) ||
+          password.length < 8
+        ) {
+          return Response.json(
+            { error: "Invalid registration data" },
+            { status: 400 }
+          );
         }
 
         const id = crypto.randomUUID();
@@ -71,8 +81,11 @@ export default {
           (id, full_name, email, mobile, password_hash, role)
           VALUES (?, ?, ?, ?, ?, 'customer')
         `).bind(
-          id, name, email || null,
-          mobile || null, password_hash
+          id,
+          name,
+          email || null,
+          mobile || null,
+          password_hash
         ).run();
 
         return Response.json({
